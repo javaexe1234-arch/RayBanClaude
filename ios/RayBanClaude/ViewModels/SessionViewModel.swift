@@ -865,7 +865,9 @@ final class SessionViewModel: ObservableObject {
         pendingPermission = request
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
         // Hands-free: read the question aloud, then answer with "yes"/"no"
-        let question = "Claude wants to run \(request.toolName). \(request.description). Allow?"
+        let question = config.speechLanguage.hasPrefix("ru")
+            ? "Клод хочет запустить \(request.toolName). \(request.description). Разрешить?"
+            : "Claude wants to run \(request.toolName). \(request.description). Allow?"
         speak(question, audioPath: nil)
     }
 
@@ -879,8 +881,10 @@ final class SessionViewModel: ObservableObject {
         }
     }
 
-    private static let yesWords = ["ja", "jawohl", "jo", "erlauben", "erlaube", "okay", "ok", "klar", "mach", "yes", "gerne", "anrufen", "senden", "los", "yeah", "yep", "sure", "allow", "approve", "go", "call", "send", "please", "sí", "si", "dale", "claro", "listo", "permitir", "permito", "aprobar", "llamar", "enviar", "manda", "mandá", "vale", "adelante", "bueno"]
-    private static let noWords = ["nein", "nö", "ne", "nicht", "ablehnen", "lehne", "stopp", "stop", "no", "abbrechen", "nope", "deny", "reject", "cancel", "never", "nop", "nunca", "cancelar", "cancela", "cancelá", "rechazar", "rechaza", "detente", "basta"]
+    private static let yesWords = ["ja", "jawohl", "jo", "erlauben", "erlaube", "okay", "ok", "klar", "mach", "yes", "gerne", "anrufen", "senden", "los", "yeah", "yep", "sure", "allow", "approve", "go", "call", "send", "please", "sí", "si", "dale", "claro", "listo", "permitir", "permito", "aprobar", "llamar", "enviar", "manda", "mandá", "vale", "adelante", "bueno",
+        "да", "ага", "конечно", "давай", "разреши", "разрешаю", "можно", "хорошо", "ладно", "окей", "ок", "позвони", "звони", "отправь", "отправляй", "подтверждаю"]
+    private static let noWords = ["nein", "nö", "ne", "nicht", "ablehnen", "lehne", "stopp", "stop", "no", "abbrechen", "nope", "deny", "reject", "cancel", "never", "nop", "nunca", "cancelar", "cancela", "cancelá", "rechazar", "rechaza", "detente", "basta",
+        "нет", "не", "нельзя", "отмена", "отмени", "отменить", "запрети", "запрещаю", "отклони", "стоп", "никогда", "хватит"]
 
     /// Read "yes"/"no" from a spoken answer (nil = unclear)
     static func interpretYesNo(_ text: String) -> Bool? {

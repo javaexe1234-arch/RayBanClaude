@@ -13,7 +13,17 @@ enum WakeWord {
     }
 
     /// Word sequences (already normalized: lowercase, no accents)
-    static let phrases: [[String]] = [
+    static let phrases: [[String]] = basePhrases + russianPhrases
+
+    /// Russian: the greeting plus the usual spellings of “Claude”. Run through `normalize`, because it turns “й” into “и”.
+    private static let russianPhrases: [[String]] = {
+        let greetings = ["эй", "хей", "хэй", "привет", "окей", "ок", "слушай", "алло"]
+        let names = ["клод", "клот", "клоуд", "клауд", "клоди", "claude", "cloud"]
+        let pairs = greetings.flatMap { greeting in names.map { [normalize(greeting), normalize($0)] } }
+        return pairs + [["клоди"], ["клауди"]]
+    }()
+
+    private static let basePhrases: [[String]] = [
         ["hey", "claude"], ["hey", "cloud"], ["hey", "claud"], ["hey", "klaud"], ["hey", "clod"], ["hey", "klod"],
         ["hey", "claudi"], ["hey", "klaudi"],
         ["oye", "claude"], ["oye", "claud"], ["oye", "clod"], ["oye", "claudi"], ["ey", "claude"], ["ei", "claude"], ["hola", "claude"],
@@ -22,10 +32,10 @@ enum WakeWord {
     ]
 
     /// Helps the speech recognizer spell these words correctly
-    static let contextualStrings = ["Hey Claude", "Oye Claude", "Claude", "Claudi"]
+    static let contextualStrings = ["Hey Claude", "Oye Claude", "Claude", "Claudi", "Эй Клод", "Привет Клод", "Клод"]
 
     /// Display text in the app
-    static let displayName = "“Hey Claude”, “Oye Claude” or “Claudi”"
+    static let displayName = "“Hey Claude”, “Oye Claude”, “Эй Клод” or “Claudi”"
 
     static func normalize(_ word: String) -> String {
         word.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US")).lowercased()

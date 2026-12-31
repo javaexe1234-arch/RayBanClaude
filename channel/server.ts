@@ -393,7 +393,7 @@ const INSTRUCTIONS = [
   '',
   'ANSWERS:',
   '- Reply ONLY via the reply tool and pass the message_id as reply_to – your normal transcript output never reaches the phone.',
-  '- Answer in the language the user speaks (usually German). The answer is read aloud: 1–3 short sentences,',
+  '- Answer in the language the user speaks (usually Russian). The answer is read aloud: 1–3 short sentences,',
   '  no Markdown, no lists, no emojis, unless the user asks for detail.',
   '- Before risky actions (sending messages or emails, purchases, deleting) ask the user via reply and wait for a yes.',
   '',

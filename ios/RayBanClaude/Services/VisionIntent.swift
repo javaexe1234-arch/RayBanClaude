@@ -10,6 +10,7 @@ enum VisionIntent {
     private static let visualWords: Set<String> = [
         "sieh", "siehst", "seht", "lies", "liest", "bild", "bilder", "qr", "look", "see", "read",
         "mira", "mirá", "mire", "mirame", "miren", "lee", "leé", "lea", "imagen", "imágenes",
+        "видишь", "вижу", "видно", "глянь", "взгляни", "сними", "меню", "куар",
     ]
 
     /// Word prefixes that almost always imply an image (“schau” also matches “schaust”, “describ” matches “describe”)
@@ -21,6 +22,8 @@ enum VisionIntent {
         "describe", "identif", "recogni", "camera", "snap", "label", "menu", "packag", "screen",
         "cámara", "camara", "etiquet", "letrero", "cartel", "menú", "pantalla", "envase", "código", "codigo",
         "identific", "reconoc", "descrip", "descríb",
+        "посмотр", "смотри", "прочит", "прочт", "читай", "почитай", "опиши", "распозна", "опозна", "фото", "сфот",
+        "камер", "картинк", "вывеск", "этикет", "надпис", "табличк", "ценник", "экран", "упаковк", "штрихкод",
     ]
 
     /// Deictic phrases (“das hier”, “vor mir”, “this one”) – together with a question word, a request for an image
@@ -30,6 +33,8 @@ enum VisionIntent {
         "this one", "this thing", "in front of me", "in my hand", "what i see", "what i'm looking at",
         "esto de acá", "esto de aca", "esto de aquí", "esto de aqui", "lo que veo", "delante de mí", "delante de mi",
         "frente a mí", "frente a mi", "en mi mano", "esto que tengo",
+        "передо мной", "перед мной", "в моей руке", "в моих руках", "у меня в руке", "у меня в руках", "на что я смотрю",
+        "вот эта штука", "вот этот", "вот эту", "вот эта",
     ]
 
     /// Short questions that make no sense without an image
@@ -42,6 +47,8 @@ enum VisionIntent {
         "qué es esto", "que es esto", "qué es eso", "que es eso", "qué son estos", "que son estos", "quién es este",
         "quien es este", "cuánto cuesta esto", "cuanto cuesta esto", "de qué color", "de que color", "qué modelo",
         "que modelo", "es real esto", "esto es real", "se puede comer esto", "qué tipo de", "que tipo de",
+        "что это", "кто это", "что здесь", "что тут", "сколько это стоит", "сколько стоит это", "какого цвета", "какого это цвета",
+        "какая модель", "какая это модель", "это настоящее", "это съедобно", "можно это есть", "переведи это", "что за",
     ]
 
     static func needsImage(_ text: String) -> Bool {
@@ -55,7 +62,7 @@ enum VisionIntent {
             guard let range = lowered.range(of: phrase) else { return false }
             // “Was ist das?” at the end of a sentence – not “Was ist das Wetter morgen?”
             let rest = lowered[range.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
-            return rest.isEmpty || rest.split(separator: " ").count <= 2 || phrase.hasPrefix("welch") || phrase.hasPrefix("was für") || phrase.hasPrefix("which") || phrase.hasPrefix("what color") || phrase.hasPrefix("what kind") || phrase.hasPrefix("de qué") || phrase.hasPrefix("de que") || phrase.hasPrefix("qué modelo") || phrase.hasPrefix("que modelo") || phrase.hasPrefix("qué tipo") || phrase.hasPrefix("que tipo")
+            return rest.isEmpty || rest.split(separator: " ").count <= 2 || phrase.hasPrefix("какого") || phrase.hasPrefix("какая") || phrase.hasPrefix("welch") || phrase.hasPrefix("was für") || phrase.hasPrefix("which") || phrase.hasPrefix("what color") || phrase.hasPrefix("what kind") || phrase.hasPrefix("de qué") || phrase.hasPrefix("de que") || phrase.hasPrefix("qué modelo") || phrase.hasPrefix("que modelo") || phrase.hasPrefix("qué tipo") || phrase.hasPrefix("que tipo")
         }
     }
 }
